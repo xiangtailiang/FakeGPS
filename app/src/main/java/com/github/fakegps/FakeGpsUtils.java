@@ -33,7 +33,9 @@ public final class FakeGpsUtils {
             try {
                 double lat = Double.parseDouble(split[0].trim());
                 double lon = Double.parseDouble(split[1].trim());
-                point = new LocPoint(lat, lon);
+                if (lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
+                    point = new LocPoint(lat, lon);
+                }
             } catch (NumberFormatException e) {
                 Logger.e(TAG, "Parse loc point error!", e);
             }
